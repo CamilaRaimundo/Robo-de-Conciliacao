@@ -1,0 +1,39 @@
+# P11: Robô de conciliação de baixas (RPA por HTTP).
+#
+# Um robô que dá baixa em boletos pagos num portal legado, com fila de itens
+# em estado, exceção de negócio separada de exceção de sistema, retentativa só
+# no que é passageiro, trava contra execução dupla, idempotência e
+# conciliação no fim. Dados simulados.
+
+[project]
+name = "robo-conciliacao"
+version = "1.0.0"
+description = "P11: robô de conciliação com fila em estado, retentativa e conciliação"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "shared",
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "httpx>=0.27",
+    "pydantic>=2.9",
+    "typer>=0.15",
+    "rich>=13.9",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/robo_conciliacao"]
+
+[tool.uv.sources]
+shared = { workspace = true }
+
+[tool.coverage.run]
+source_pkgs = ["robo_conciliacao"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 85
