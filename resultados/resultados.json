@@ -1,0 +1,26 @@
+{
+  "baixas_efetivadas_no_portal": 1843,
+  "chance_de_falha_do_portal": 0.1,
+  "conciliacao": {
+    "bate": true,
+    "efetivados_no_portal": 1843,
+    "enviados": 2000,
+    "feito_sem_baixa_no_portal": [],
+    "feitos_pelo_robo": 1843
+  },
+  "dados": "simulados",
+  "defeitos_no_lote": {
+    "boleto_inexistente": 65,
+    "valor_divergente": 92
+  },
+  "estados": {
+    "erro_negocio": 157,
+    "erro_sistema": 0,
+    "feito": 1843,
+    "pendente": 0,
+    "processando": 0
+  },
+  "execucoes_do_robo": 1,
+  "itens": 2000,
+  "projeto": "p11-robo-conciliacao"
+}
