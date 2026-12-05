@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/CamilaRaimundo/p11-robo-conciliacao/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CamilaRaimundo/p11-robo-conciliacao/actions/workflows/ci.yml)
 
-Parte do [portfólio de BI e ciência de dados](https://github.com/CamilaRaimundo/portfolio-dados) de Camila Pereira Raimundo. Página do projeto no site: [camila-raimundo.vercel.app/p11](https://camila-raimundo.vercel.app/p11).
+Parte do [portfólio de BI e ciência de dados](https://github.com/CamilaRaimundo/portfolio-dados) de Camila Pereira Raimundo. Site do projeto: [camila-raimundo-p11.vercel.app](https://camila-raimundo-p11.vercel.app).
 
 Um robô que dá baixa em boletos pagos num portal legado e confere no fim se o
 que ele acha que fez está mesmo no sistema. Desenhado como os robôs de
