@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>P11. Robô de conciliação de pagamentos (RPA) | Camila Pereira Raimundo</title>
-<meta name="description" content="Robô de conciliação de pagamentos (RPA): Como baixar 2 mil pagamentos num portal instável sem baixar nenhum duas vezes?">
+<title>Robô de Conciliação (RPA) | Camila Pereira Raimundo</title>
+<meta name="description" content="Robô de Conciliação (RPA): Como baixar 2 mil pagamentos num portal instável sem baixar nenhum duas vezes?">
 <link rel="preload" href="fontes/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
@@ -15,28 +15,27 @@
 <a class="pular" href="#conteudo">Pular para o projeto</a>
 <header class="topo">
   <div class="faixa">
-    <p class="subtitulo">Portfólio de BI e ciência de dados, trilha de BI</p>
-    <h1>P11. Robô de conciliação de pagamentos (RPA)</h1>
+    <p class="subtitulo">Portfólio de Ciência de Dados, análise e engenharia de dados</p>
+    <h1>Robô de Conciliação (RPA)</h1>
     <p class="apresentacao">Projeto de Camila Pereira Raimundo. O gráfico e os números abaixo são gerados do resultado que o próprio projeto gravou ao rodar, sem número digitado à mão.</p>
-    <p class="acoes"><a class="botao" href="https://github.com/CamilaRaimundo/p11-robo-conciliacao">Ver o código no GitHub</a> <a class="link" href="https://camila-raimundo.vercel.app">Todos os projetos</a> <a class="link" href="https://www.linkedin.com/in/camila-pereira-raimundo">LinkedIn</a></p>
+    <p class="acoes"><a class="botao" href="https://github.com/CamilaRaimundo/Robo-de-Conciliacao">Ver o código no GitHub</a> <a class="link" href="https://camila-raimundo.vercel.app">Todos os projetos</a> <a class="link" href="https://www.linkedin.com/in/camila-pereira-raimundo">LinkedIn</a></p>
   </div>
 </header>
 <main id="conteudo">
   <section class="faixa" aria-label="Projeto">
     
-<article class="projeto" id="p11" aria-labelledby="titulo-p11">
+<article class="projeto" id="robo-de-conciliacao" aria-labelledby="titulo-robo-de-conciliacao">
   <div class="projeto-texto">
-    <p class="codigo">P11</p>
-    <h3 id="titulo-p11">Robô de conciliação de pagamentos (RPA)</h3>
+    <h3 id="titulo-robo-de-conciliacao">Robô de Conciliação (RPA)</h3>
     <p class="pergunta">Como baixar 2 mil pagamentos num portal instável sem baixar nenhum duas vezes?</p>
     <p><span class="selo">Dados simulados</span> <span class="fonte">Lote e portal legado simulados, com falha aleatória</span></p>
     <dl class="numeros"><div class="numero"><dt>2.000</dt><dd>itens com o portal falhando 10% das vezes</dd></div><div class="numero"><dt>0</dt><dd>itens perdidos por erro de sistema</dd></div><div class="numero"><dt>157</dt><dd>separados para uma pessoa analisar, com o motivo</dd></div></dl>
     <p class="achado">A conciliação no fim confere o portal contra a fila: cada baixa feita aparece uma vez.</p>
     <ul class="ferramentas" aria-label="Ferramentas"><li>Python</li><li>REFramework</li><li>fila com SQLite</li><li>httpx</li><li>idempotência</li></ul>
-    <p class="acoes"><a class="link" href="https://github.com/CamilaRaimundo/p11-robo-conciliacao">Código do P11 no GitHub</a></p>
+    <p class="acoes"><a class="link" href="https://github.com/CamilaRaimundo/Robo-de-Conciliacao">Código no GitHub</a></p>
   </div>
   <figure class="projeto-grafico">
-    <svg class="grafico" viewBox="0 0 560 256" role="img" aria-label="Destino de cada item do lote, P11"><title>Destino de cada item do lote, P11</title><desc>Barras com a quantidade de itens baixados, separados por valor divergente ou boleto inexistente, e perdidos por erro de sistema.</desc><rect class="folha" x="0" y="0" width="560" height="256" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Baixados no portal</text><rect class="barra" x="16" y="38" width="408.0" height="16"/><text class="valor" x="432.0" y="52.0" text-anchor="start">1.843</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Valor divergente</text><rect class="barra destaque" x="16" y="90" width="20.4" height="16"/><text class="valor" x="44.4" y="104.0" text-anchor="start">92</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Boleto inexistente</text><rect class="barra destaque" x="16" y="142" width="14.4" height="16"/><text class="valor" x="38.4" y="156.0" text-anchor="start">65</text><text class="rotulo" x="16.0" y="186.0" text-anchor="start">Erro de sistema sem resolver</text><rect class="barra" x="16" y="194" width="1.0" height="16"/><text class="valor" x="25.0" y="208.0" text-anchor="start">0</text><text class="anotacao" x="16.0" y="246.0" text-anchor="start">1.843 baixas no portal, 1.843 na fila</text></svg>
+    <svg class="grafico" viewBox="0 0 560 256" role="img" aria-label="Destino de cada item do lote"><title>Destino de cada item do lote</title><desc>Barras com a quantidade de itens baixados, separados por valor divergente ou boleto inexistente, e perdidos por erro de sistema.</desc><rect class="folha" x="0" y="0" width="560" height="256" fill="url(#mm)"/><text class="rotulo" x="16.0" y="30.0" text-anchor="start">Baixados no portal</text><rect class="barra" x="16" y="38" width="408.0" height="16"/><text class="valor" x="432.0" y="52.0" text-anchor="start">1.843</text><text class="rotulo" x="16.0" y="82.0" text-anchor="start">Valor divergente</text><rect class="barra destaque" x="16" y="90" width="20.4" height="16"/><text class="valor" x="44.4" y="104.0" text-anchor="start">92</text><text class="rotulo" x="16.0" y="134.0" text-anchor="start">Boleto inexistente</text><rect class="barra destaque" x="16" y="142" width="14.4" height="16"/><text class="valor" x="38.4" y="156.0" text-anchor="start">65</text><text class="rotulo" x="16.0" y="186.0" text-anchor="start">Erro de sistema sem resolver</text><rect class="barra" x="16" y="194" width="1.0" height="16"/><text class="valor" x="25.0" y="208.0" text-anchor="start">0</text><text class="anotacao" x="16.0" y="246.0" text-anchor="start">1.843 baixas no portal, 1.843 na fila</text></svg>
     <details>
       <summary>Ver os números do gráfico</summary>
       <div class="tabela-rolagem"><table><tbody><tr><th scope="row">Baixados no portal</th><td>1.843</td></tr><tr><th scope="row">Valor divergente</th><td>92</td></tr><tr><th scope="row">Boleto inexistente</th><td>65</td></tr><tr><th scope="row">Erro de sistema sem resolver</th><td>0</td></tr></tbody></table></div>

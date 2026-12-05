@@ -33,7 +33,7 @@ packages = ["src/robo_conciliacao"]
 # Dependências de outros repositórios do portfólio, presas a uma tag.
 # Atualizar é trocar a tag aqui e rodar `uv lock`.
 [tool.uv.sources]
-shared = { git = "https://github.com/CamilaRaimundo/biblioteca-comum", tag = "v1.0.0" }
+shared = { git = "https://github.com/CamilaRaimundo/Biblioteca-Comum", tag = "v1.0.0" }
 
 [tool.coverage.run]
 omit = ["*/tests/*", "*/__main__.py", "*/conftest.py"]

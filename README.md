@@ -1,8 +1,8 @@
-# P11. Robô de conciliação de baixas
+# Robô de Conciliação (RPA)
 
-[![CI](https://github.com/CamilaRaimundo/p11-robo-conciliacao/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CamilaRaimundo/p11-robo-conciliacao/actions/workflows/ci.yml)
+[![CI](https://github.com/CamilaRaimundo/Robo-de-Conciliacao/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CamilaRaimundo/Robo-de-Conciliacao/actions/workflows/ci.yml)
 
-Parte do [portfólio de BI e ciência de dados](https://github.com/CamilaRaimundo/portfolio-dados) de Camila Pereira Raimundo. Site do projeto: [camila-raimundo-p11.vercel.app](https://camila-raimundo-p11.vercel.app).
+Parte do [Portfólio de Ciência de Dados](https://github.com/CamilaRaimundo/Portfolio-Ciencia-de-Dados) de Camila Pereira Raimundo. Site do projeto: [robo-de-conciliacao.vercel.app](https://robo-de-conciliacao.vercel.app).
 
 Um robô que dá baixa em boletos pagos num portal legado e confere no fim se o
 que ele acha que fez está mesmo no sistema. Desenhado como os robôs de
@@ -71,7 +71,7 @@ flowchart LR
 
 Cada execução grava, pelo módulo comum, o id no log e as métricas em `.prom`:
 itens por estado. O alerta de "não rodou" e o de rejeição alta valem para o
-robô como para os pipelines ([observabilidade](https://github.com/CamilaRaimundo/portfolio-dados/blob/main/observabilidade/README.md)).
+robô como para os pipelines ([observabilidade](https://github.com/CamilaRaimundo/Portfolio-Ciencia-de-Dados/blob/main/observabilidade/README.md)).
 O log de evidência leva o id do item e o motivo, nunca o valor nem o documento.
 
 ## Como rodar
