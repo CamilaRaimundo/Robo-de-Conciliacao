@@ -1,5 +1,9 @@
 # P11. Robô de conciliação de baixas
 
+[![CI](https://github.com/CamilaRaimundo/p11-robo-conciliacao/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CamilaRaimundo/p11-robo-conciliacao/actions/workflows/ci.yml)
+
+Parte do [portfólio de BI e ciência de dados](https://github.com/CamilaRaimundo/portfolio-dados) de Camila Pereira Raimundo. Página do projeto no site: [camila-raimundo.vercel.app/p11](https://camila-raimundo.vercel.app/p11).
+
 Um robô que dá baixa em boletos pagos num portal legado e confere no fim se o
 que ele acha que fez está mesmo no sistema. Desenhado como os robôs de
 produção do UiPath (REFramework e Orchestrator Queues), mas em Python e por
@@ -67,14 +71,13 @@ flowchart LR
 
 Cada execução grava, pelo módulo comum, o id no log e as métricas em `.prom`:
 itens por estado. O alerta de "não rodou" e o de rejeição alta valem para o
-robô como para os pipelines ([observabilidade](../observabilidade/README.md)).
+robô como para os pipelines ([observabilidade](https://github.com/CamilaRaimundo/portfolio-dados/blob/main/observabilidade/README.md)).
 O log de evidência leva o id do item e o motivo, nunca o valor nem o documento.
 
 ## Como rodar
 
 ```bash
-uv sync --all-packages --all-groups
-cd p11-robo-conciliacao
+uv sync --all-groups
 
 uv run python -m robo_conciliacao demonstrar          # tudo no processo, grava os resultados
 
@@ -87,14 +90,15 @@ uv run python -m robo_conciliacao rodar               # o robô contra ele
 ## Como testar
 
 ```bash
-uv run pytest p11-robo-conciliacao
+uv run pytest
 ```
 
-17 testes: máquina de estados, carga idempotente, reserva sem item duplicado,
-item preso devolvido, portal estável e instável, erro de negócio sem
-retentativa, erro de sistema depois do limite, interrupção com o portal fora,
-credencial errada, recibo repetido na baixa repetida, trava, e conciliação que
-bate e que acha baixa perdida.
+23 testes, 94,93% de cobertura de linha e de ramo: máquina de estados, carga
+idempotente, reserva sem item duplicado, item preso devolvido, portal estável
+e instável, erro de negócio sem retentativa, erro de sistema depois do limite,
+interrupção com o portal fora, credencial errada, recibo repetido na baixa
+repetida, trava, conciliação que bate e que acha baixa perdida, e a linha de
+comando inteira (credencial só pelo ambiente, portal só em 127.0.0.1).
 
 ## Segurança
 
