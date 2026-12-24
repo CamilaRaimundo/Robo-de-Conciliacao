@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://robo-de-conciliacao.vercel.app/sitemap.xml
