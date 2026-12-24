@@ -2,4 +2,4 @@
 
 from robo_conciliacao.cli import app
 
-app(prog_name="p11")
+app(prog_name="robo-conciliacao")

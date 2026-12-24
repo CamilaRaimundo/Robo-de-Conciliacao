@@ -1,4 +1,4 @@
-# P11: Robô de conciliação de baixas (RPA por HTTP).
+# Robô de conciliação de baixas (RPA por HTTP).
 #
 # Um robô que dá baixa em boletos pagos num portal legado, com fila de itens
 # em estado, exceção de negócio separada de exceção de sistema, retentativa só
@@ -8,7 +8,7 @@
 [project]
 name = "robo-conciliacao"
 version = "1.0.0"
-description = "P11: robô de conciliação com fila em estado, retentativa e conciliação"
+description = "Robô de conciliação com fila em estado, retentativa e conciliação"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "shared",

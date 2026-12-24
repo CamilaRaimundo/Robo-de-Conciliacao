@@ -1,4 +1,4 @@
-"""A linha de comando do P11, com o portal simulado em memória."""
+"""A linha de comando do Robô de Conciliação, com o portal simulado em memória."""
 
 from __future__ import annotations
 

@@ -1,8 +1,8 @@
-"""Linha de comando do P11.
+"""Linha de comando do Robô de Conciliação.
 
-    p11 demonstrar   lote simulado, portal instável no próprio processo, robô e conciliação
-    p11 portal       sobe o portal simulado em 127.0.0.1 (para ver o robô por HTTP real)
-    p11 rodar        roda o robô contra o portal em PORTAL_URL, com a fila em disco
+    python -m robo_conciliacao demonstrar   lote simulado, portal instável no próprio processo, robô e conciliação
+    python -m robo_conciliacao portal       sobe o portal simulado em 127.0.0.1 (para ver o robô por HTTP real)
+    python -m robo_conciliacao rodar        roda o robô contra o portal em PORTAL_URL, com a fila em disco
 
 Credencial do robô só pelo ambiente (`ROBO_USUARIO`, `ROBO_SENHA`), nunca por
 argumento nem no código.
@@ -32,7 +32,7 @@ from shared.registro import configurar
 from shared.resultados import gravar_resultados
 
 app = typer.Typer(
-    help="P11: robô de conciliação. Dados simulados.", no_args_is_help=True, add_completion=False
+    help="Robô de conciliação. Dados simulados.", no_args_is_help=True, add_completion=False
 )
 console = Console()
 
@@ -53,7 +53,7 @@ def principal(verboso: Annotated[bool, typer.Option("--verboso", "-v")] = False)
 
 
 @app.command()
-@medir("p11", "demonstrar")
+@medir("robo_conciliacao", "demonstrar")
 def demonstrar(
     itens: Annotated[int, typer.Option(min=10, max=20_000)] = 2_000,
     instabilidade: Annotated[float, typer.Option(min=0.0, max=0.5)] = 0.1,
@@ -92,7 +92,7 @@ def demonstrar(
     console.print(f"conciliação bate: {relatorio.bate}")
     gravar_resultados(
         {
-            "projeto": "p11-robo-conciliacao",
+            "projeto": "Robo-de-Conciliacao",
             "dados": "simulados",
             "itens": itens,
             "chance_de_falha_do_portal": instabilidade,
@@ -124,7 +124,7 @@ def portal(
 
 
 @app.command()
-@medir("p11", "rodar")
+@medir("robo_conciliacao", "rodar")
 def rodar(
     itens: Annotated[int, typer.Option(min=1, max=20_000)] = 500,
     pasta: Annotated[Path, typer.Option()] = PASTA,
