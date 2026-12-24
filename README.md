@@ -13,6 +13,8 @@ HTTP, para rodar e ser testado em qualquer máquina.
 > portal imita os defeitos de sistema antigo: login com sessão, **HTTP 200 com
 > erro no corpo**, falha 503, lentidão e limite de taxa.
 
+![A conciliação no fim confere o portal contra a fila: cada baixa feita aparece uma vez.](docs/resultado.png)
+
 ## Por que este projeto existe
 
 RPA e integração são a minha área de trabalho hoje, e as vagas da área pedem o

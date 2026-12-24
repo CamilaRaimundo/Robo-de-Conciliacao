@@ -1,4 +1,4 @@
-# Guia de estudo do P11
+# Guia de estudo do Robô de Conciliação
 
 Este projeto conversa direto com o seu trabalho na Lecom: robô, fila, falha de
 sistema e cliente perguntando "o robô rodou?". A diferença é que aqui você pode
