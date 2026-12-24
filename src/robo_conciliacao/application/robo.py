@@ -27,7 +27,7 @@ from robo_conciliacao.infrastructure.cliente_portal import ClienteDoPortal
 from robo_conciliacao.infrastructure.fila import Fila
 from robo_conciliacao.infrastructure.trava import trava
 
-_log = logging.getLogger("p11.robo")
+_log = logging.getLogger("robo_conciliacao.robo")
 
 MAX_TENTATIVAS = 3
 ESPERA_BASE_S = 1.0

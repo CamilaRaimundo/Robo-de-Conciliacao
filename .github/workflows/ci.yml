@@ -1,8 +1,9 @@
-# Integração contínua de p11-robo-conciliacao.
+# Integração contínua de Robo-de-Conciliacao.
 #
 # qualidade    lint, formato, mypy --strict e testes rápidos com cobertura
-# seguranca    segredo no histórico, dependência com falha conhecida e SAST
 # workflows    actionlint e zizmor sobre os próprios workflows
+#
+# A segurança tem esteira própria, em seguranca.yml.
 #
 # Roda em todo push e pull request para main (produção) e develop (teste).
 # Toda ferramenta baixada tem versão fixa e hash conferido, e toda action
@@ -69,48 +70,6 @@ jobs:
           name: cobertura
           path: coverage.xml
           retention-days: 14
-
-  seguranca:
-    name: Segredos, dependências e SAST
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    env:
-      GITLEAKS_VERSION: "8.30.1"
-      GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Segredo em todo o histórico (gitleaks com hash conferido)
-        run: |
-          arquivo="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
-          curl -fsSLo "$arquivo" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${arquivo}"
-          echo "${GITLEAKS_SHA256}  ${arquivo}" | sha256sum --check
-          tar -xzf "$arquivo" gitleaks
-          ./gitleaks git . --redact --no-banner --exit-code 1
-
-      - name: Instalar uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        with:
-          version: ${{ env.UV_VERSION }}
-
-      # Os pacotes dos outros repositórios do portfólio vêm do GitHub por tag e
-      # são auditados no próprio repositório de cada um; aqui fica o resto.
-      - name: Dependência com falha conhecida (pip-audit sobre o lock)
-        run: |
-          uv export --all-groups --no-emit-project --no-hashes --format requirements-txt \
-            | grep -v '@ git+' > requisitos.txt
-          uvx --python 3.12 pip-audit==2.10.1 --requirement requisitos.txt --no-deps --disable-pip --strict
-
-      - name: Análise estática (Semgrep, regras de Python e OWASP)
-        run: >-
-          uvx --python 3.12 semgrep==1.186.0 scan --metrics=off --error
-          --config p/python --config p/owasp-top-ten src
-
-      - name: Análise estática (Bandit)
-        run: uvx --python 3.12 bandit==1.8.6 --recursive src --severity-level medium --confidence-level medium
 
   workflows:
     name: Segurança dos workflows (actionlint e zizmor)
